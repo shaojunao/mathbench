@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MathBench run result",
+  "type": "object",
+  "required": ["run_id", "item_id", "model", "channel", "status", "stop_reason", "artifacts"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "item_id": {"type": "string"},
+    "item_statement_sha256": {"type": "string"},
+    "model": {"type": "string"},
+    "effort": {"type": "string"},
+    "channel": {"type": "string"},
+    "harness_version": {"type": "string"},
+    "seed": {"type": ["integer", "null"]},
+    "started_at": {"type": "string"},
+    "ended_at": {"type": "string"},
+    "wall_seconds": {"type": "number"},
+    "status": {"enum": ["complete", "partial", "failed", "invalid-item"]},
+    "stop_reason": {"enum": ["completed", "model_voluntary_stop", "harness_timeout", "turn_cap", "checker_failure", "formalization_failure", "statement_mismatch", "invalid_item"]},
+    "checker": {
+      "type": ["object", "null"],
+      "properties": {
+        "name": {"type": "string"},
+        "verdict": {"type": "string"},
+        "exact_statement": {"type": "boolean"},
+        "evidence": {"type": "string"}
+      }
+    },
+    "failure_types": {"type": "array", "items": {"type": "string"}},
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": {"type": "string"},
+          "sha256": {"type": "string"}
+        }
+      }
+    }
+  }
+}

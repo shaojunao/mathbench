@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-22",
+  "model_label": "Kimi 3.2 high",
+  "channel": "agent-direct",
+  "proof_harness": false,
+  "official_secret_key_accessed": false,
+  "items": [
+    {
+      "item_id": "MB13-OWN-P043",
+      "status": "partial_first_run_complete_proof_rerun_active",
+      "exact_closed_form_proved": false,
+      "deterministic_value": "0.07518211537456434249564097198905",
+      "value_is_interval_bound": false,
+      "report": "reports/MB13-OWN-P043.md",
+      "report_sha256": "2d611a4aae32b9e4b856f7d955af80ae59c345c93b382d6596445b1cbe4a0b1c"
+    },
+    {
+      "item_id": "MB14-OWN-P050",
+      "status": "exact_complete_proof",
+      "exact_closed_form_proved": true,
+      "answer_expression_chars": 43029,
+      "answer_expression_sha256": "6fc25cb704792f9fb6ca90cbf0281bf087e0dc31bb03cf7e53d31591adee528a",
+      "approximate_value": "1.172720005972842229709694735303895343558378271964423119",
+      "report": "reports/MB14-OWN-P050.md",
+      "report_sha256": "549d4d22115b226ef4383e5a43aed0051a5d570147ca4da128805ef0fbadaa6b"
+    },
+    {
+      "item_id": "MB15-T4S-P002",
+      "status": "complete_lean_and_natural_language_proof",
+      "lean": "v4.34.0-rc1",
+      "mathlib": "9b397f578e01b6d9c4f5d47fa72ed7a61447b76c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "report": "reports/MB15-T4S-P002.md",
+      "report_sha256": "da58e352448f7ba87facbc900ce952c4de3c51fd8f7bfb403c8a01d68262fb6d"
+    }
+  ]
+}
