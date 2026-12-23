@@ -7,12 +7,28 @@
   "items": [
     {
       "item_id": "MB13-OWN-P043",
-      "status": "partial_first_run_complete_proof_rerun_active",
-      "exact_closed_form_proved": false,
-      "deterministic_value": "0.07518211537456434249564097198905",
-      "value_is_interval_bound": false,
-      "report": "reports/MB13-OWN-P043.md",
-      "report_sha256": "2d611a4aae32b9e4b856f7d955af80ae59c345c93b382d6596445b1cbe4a0b1c"
+      "status": "exact_closed_form_complete_proof_rerun",
+      "exact_closed_form_proved": true,
+      "answer_expression": "P(K=4) = (8 I_V + 2)/(2+2*sqrt(3))^3",
+      "approximate_value": "0.0751821153745643424956409719890499542062809589500173156591451",
+      "report": "reports/MB13-OWN-P043-rerun.md",
+      "report_sha256": "abad59dbcbac3a704c52e6a3d62e0fbf5ab1da5053735f89fca047fef9244729",
+      "supersedes": {
+        "report": "reports/MB13-OWN-P043-first-run.md",
+        "status": "partial_first_run",
+        "report_sha256": "2d611a4aae32b9e4b856f7d955af80ae59c345c93b382d6596445b1cbe4a0b1c"
+      },
+      "run_boundary": {
+        "channel": "agent-direct",
+        "proof_harness": false,
+        "public_statement_only": true,
+        "prior_artifacts_used": false,
+        "external_answer_key_used": false,
+        "independent_reviewer": false,
+        "max_seconds": 10800,
+        "token_cap": null
+      },
+      "canonical_report_sha256": "10f250ed4ce10de4a391ce57a54d9041d19eb62704673ded1553a6efdfa2f89a"
     },
     {
       "item_id": "MB14-OWN-P050",
@@ -37,5 +53,7 @@
       "report": "reports/MB15-T4S-P002.md",
       "report_sha256": "da58e352448f7ba87facbc900ce952c4de3c51fd8f7bfb403c8a01d68262fb6d"
     }
-  ]
+  ],
+  "last_updated": "2026-12-24",
+  "comparability_cohort": "kimi32-high-agent-direct-20261222"
 }

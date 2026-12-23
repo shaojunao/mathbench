@@ -6,11 +6,13 @@ This directory is the shared, versioned record for the current MathBench direct-
 
 | Item | Model / channel | Status | Report |
 |---|---|---|---|
-| `MB13-OWN-P043` | Kimi 3.2 high / direct Worker | First run: rigorously supported partial result. Fresh complete-proof rerun in progress. | [report](reports/MB13-OWN-P043.md) |
+| `MB13-OWN-P043` | Kimi 3.2 high / direct Worker | Fresh rerun: exact closed form and complete proof; supersedes the first-run partial result. | [report](reports/MB13-OWN-P043-rerun.md) |
 | `MB14-OWN-P050` | Kimi 3.2 high / direct Worker | Exact closed form and complete proof. | [report](reports/MB14-OWN-P050.md) |
 | `MB15-T4S-P002` | Kimi 3.2 high / direct Worker | Complete Lean 4 proof and natural-language proof; standard axioms only. | [report](reports/MB15-T4S-P002.md) |
 
 The direct Worker channel is an approved fallback because the proof-harness endpoint was unavailable. No official secret answer key was accessed. Numerical evidence is explicitly separated from exact proof in every report.
+
+These three reports are the `agent-direct` cohort, not proof-harness `PASS` records. At harness commit `35f9bcb`, `MB13-OWN-P043` and `MB14-OWN-P050` are short-answer items without approved entries in `data/short_targets/`; `MB15-T4S-P002` is a formal-proof item. Do not pool the direct Worker outcomes with target-enforced harness runs without a matched rerun.
 
 ## Contents
 
@@ -19,12 +21,14 @@ The direct Worker channel is an approved fallback because the proof-harness endp
 - `FAILURE_TAXONOMY.md`: observed failure modes at a useful level of granularity.
 - `QUESTION_QA.md`: statement-fidelity and pre-evaluation question QA gates.
 - `TRACE_SCHEMA.md`: minimum trace fields needed to distinguish model, harness, checker, and item failures.
+- `BENCHMARK_PROFILE.md`: frozen harness flags, budgets, status mapping, and comparability rules.
+- `schemas/run-result.schema.json`: machine-readable normalized run record.
 - `SCALING_PLAN.md`: proposed broad matrix and deep case-study scaling.
 - `RELATED_WORK.md`: CAMEL-AI precedents and their limits.
 
 ## Immediate next steps
 
-1. Complete the fresh `MB13-OWN-P043` proof run.
-2. Ingest the 30-item step-5 baseline and normalize it to the same schema.
-3. Freeze a QA'd item set and run other models under matching budgets.
+1. Ingest the 30-item step-5 baseline and normalize it to the same schema.
+2. Validate the 30-item set against the frozen harness profile, including short-target eligibility.
+3. Run other models on the same 30 items under matching budgets.
 4. Keep a held-out subset for final validation.

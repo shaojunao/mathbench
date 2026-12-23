@@ -2,7 +2,7 @@
 
 ## Frozen direct-model items
 
-- [x] `MB13-OWN-P043` — first-run partial result delivered; fresh complete-proof rerun active.
+- [x] `MB13-OWN-P043` — fresh complete-proof rerun delivered: exact closed form proved; first-run partial result superseded.
 - [x] `MB14-OWN-P050` — exact closed form and complete proof delivered.
 - [x] `MB15-T4S-P002` — complete Lean proof delivered.
 

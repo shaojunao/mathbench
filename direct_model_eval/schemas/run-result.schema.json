@@ -2,41 +2,417 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "MathBench run result",
   "type": "object",
-  "required": ["run_id", "item_id", "model", "channel", "status", "stop_reason", "artifacts"],
+  "required": [
+    "run_id",
+    "item_id",
+    "model",
+    "channel",
+    "status",
+    "stop_reason",
+    "artifacts",
+    "raw_verdict",
+    "harness",
+    "item",
+    "comparability_cohort",
+    "item_statement_sha256"
+  ],
   "properties": {
-    "run_id": {"type": "string"},
-    "item_id": {"type": "string"},
-    "item_statement_sha256": {"type": "string"},
-    "model": {"type": "string"},
-    "effort": {"type": "string"},
-    "channel": {"type": "string"},
-    "harness_version": {"type": "string"},
-    "seed": {"type": ["integer", "null"]},
-    "started_at": {"type": "string"},
-    "ended_at": {"type": "string"},
-    "wall_seconds": {"type": "number"},
-    "status": {"enum": ["complete", "partial", "failed", "invalid-item"]},
-    "stop_reason": {"enum": ["completed", "model_voluntary_stop", "harness_timeout", "turn_cap", "checker_failure", "formalization_failure", "statement_mismatch", "invalid_item"]},
+    "run_id": {
+      "type": "string"
+    },
+    "item_id": {
+      "type": "string"
+    },
+    "item_statement_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model": {
+      "type": "string"
+    },
+    "effort": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string"
+    },
+    "harness_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "seed": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "ended_at": {
+      "type": "string"
+    },
+    "wall_seconds": {
+      "type": "number"
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "partial",
+        "failed",
+        "invalid-item"
+      ]
+    },
+    "stop_reason": {
+      "enum": [
+        "completed",
+        "model_voluntary_stop",
+        "harness_timeout",
+        "turn_cap",
+        "checker_failure",
+        "formalization_failure",
+        "statement_mismatch",
+        "invalid_item",
+        "unknown"
+      ]
+    },
     "checker": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "properties": {
-        "name": {"type": "string"},
-        "verdict": {"type": "string"},
-        "exact_statement": {"type": "boolean"},
-        "evidence": {"type": "string"}
+        "name": {
+          "type": "string"
+        },
+        "verdict": {
+          "type": "string"
+        },
+        "exact_statement": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "type": "string"
+        }
       }
     },
-    "failure_types": {"type": "array", "items": {"type": "string"}},
+    "failure_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "artifacts": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["path", "sha256"],
+        "required": [
+          "path",
+          "sha256"
+        ],
         "properties": {
-          "path": {"type": "string"},
-          "sha256": {"type": "string"}
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          }
         }
       }
+    },
+    "raw_verdict": {
+      "type": "string"
+    },
+    "comparability_cohort": {
+      "type": "string"
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "approved",
+            "missing",
+            "stale",
+            "unapproved",
+            "digest_mismatch",
+            "not_applicable",
+            null
+          ]
+        },
+        "target_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "version",
+        "target_status",
+        "target_sha256"
+      ]
+    },
+    "harness": {
+      "type": "object",
+      "required": [
+        "commit",
+        "solver_session",
+        "reviewer_session",
+        "checker_session",
+        "pause_after_final",
+        "reference_mode",
+        "max_seconds",
+        "max_turns",
+        "per_request_max_tokens",
+        "max_retries",
+        "role_models",
+        "coach_per_request_max_tokens"
+      ],
+      "properties": {
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "solver_session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "continue",
+            "fresh",
+            null
+          ]
+        },
+        "reviewer_session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "continue",
+            "fresh",
+            null
+          ]
+        },
+        "checker_session": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "fresh",
+            null
+          ]
+        },
+        "pause_after_final": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "reference_mode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "no-reference",
+            "with-reference",
+            null
+          ]
+        },
+        "max_seconds": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "max_turns": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "per_request_max_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "max_retries": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "seed_policy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role_models": {
+          "type": "object",
+          "properties": {
+            "solver": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reviewer": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "checker": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "coach": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "formalizer": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "solver",
+            "reviewer",
+            "checker",
+            "coach",
+            "formalizer"
+          ]
+        },
+        "lean_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mathlib_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "coach_per_request_max_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "api_timeout_seconds": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "coach_api_timeout_seconds": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tool_set": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "enable_cpp": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "metadata_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "turns": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "tool_calls": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "token_usage": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "input": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "output": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "reasoning": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "total": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "input",
+        "output",
+        "reasoning",
+        "total"
+      ]
     }
   }
 }

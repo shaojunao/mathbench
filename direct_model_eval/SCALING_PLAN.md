@@ -3,6 +3,8 @@
 ## Broad matrix
 
 - Use the 30-item step-5 run as the initial frozen set, after question QA.
+- Freeze `BENCHMARK_PROFILE.md` before matched runs: harness commit, flags, item/target versions, role models, budgets, and Lean environment.
+- Import any older or unmatched step-5 run as a separate legacy cohort; do not pool it with profile runs.
 - Run comparison models with matching budgets and tool access.
 - Record per-item result, latency, stop reason, checker feedback, and failure type.
 - Purpose: failure taxonomy and model comparison, not a precise leaderboard.
