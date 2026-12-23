@@ -30,5 +30,5 @@ These three reports are the `agent-direct` cohort, not proof-harness `PASS` reco
 
 1. Ingest the 30-item step-5 baseline and normalize it to the same schema.
 2. Provision pinned Lean/Mathlib and validate the 30-item set against the frozen harness profile, including short-target eligibility and precompilation.
-3. Run other models on the same 30 items under matching budgets.
+3. Rerun all compared models, including step-5, on the same 30 items under matching budgets.
 4. Keep a held-out subset for final validation.

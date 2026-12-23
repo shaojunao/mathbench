@@ -15,7 +15,10 @@
     "item",
     "comparability_cohort",
     "item_statement_sha256",
-    "outcome_class"
+    "outcome_class",
+    "metadata_gaps",
+    "failure_types",
+    "checker"
   ],
   "properties": {
     "run_id": {
@@ -28,13 +31,17 @@
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "pattern": "^[0-9a-f]{64}$"
     },
     "model": {
       "type": "string"
     },
     "effort": {
-      "type": "string"
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "channel": {
       "type": "string"
@@ -52,13 +59,22 @@
       ]
     },
     "started_at": {
-      "type": "string"
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "ended_at": {
-      "type": "string"
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "wall_seconds": {
-      "type": "number"
+      "type": [
+        "number",
+        "null"
+      ]
     },
     "status": {
       "enum": [
@@ -88,16 +104,28 @@
       ],
       "properties": {
         "name": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "verdict": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "exact_statement": {
-          "type": "boolean"
+          "type": [
+            "boolean",
+            "null"
+          ]
         },
         "evidence": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         }
       }
     },
@@ -120,13 +148,17 @@
             "type": "string"
           },
           "sha256": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
           }
         }
       }
     },
     "raw_verdict": {
-      "type": "string"
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "comparability_cohort": {
       "type": "string"
@@ -159,13 +191,22 @@
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "target_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
         }
       },
       "required": [
         "version",
         "target_status",
-        "target_sha256"
+        "target_sha256",
+        "target_digest"
       ]
     },
     "harness": {
@@ -182,7 +223,14 @@
         "per_request_max_tokens",
         "max_retries",
         "role_models",
-        "coach_per_request_max_tokens"
+        "coach_per_request_max_tokens",
+        "seed_policy",
+        "tool_set",
+        "enable_cpp",
+        "lean_version",
+        "mathlib_version",
+        "api_timeout_seconds",
+        "coach_api_timeout_seconds"
       ],
       "properties": {
         "commit": {

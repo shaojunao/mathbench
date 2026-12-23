@@ -12,7 +12,7 @@
       "answer_expression": "P(K=4) = (8 I_V + 2)/(2+2*sqrt(3))^3",
       "approximate_value": "0.0751821153745643424956409719890499542062809589500173156591451",
       "report": "reports/MB13-OWN-P043-rerun.md",
-      "report_sha256": "abad59dbcbac3a704c52e6a3d62e0fbf5ab1da5053735f89fca047fef9244729",
+      "report_sha256": "fc9e97c5bb129e6cc530009593ead37640359b81c9b856821c924d1b55213bf9",
       "supersedes": {
         "report": "reports/MB13-OWN-P043-first-run.md",
         "status": "partial_first_run",
@@ -28,7 +28,13 @@
         "max_seconds": 10800,
         "token_cap": null
       },
-      "canonical_report_sha256": "10f250ed4ce10de4a391ce57a54d9041d19eb62704673ded1553a6efdfa2f89a"
+      "canonical_report_sha256": "10f250ed4ce10de4a391ce57a54d9041d19eb62704673ded1553a6efdfa2f89a",
+      "repo_copy_normalizations": [
+        "trailing whitespace removed",
+        "Markdown header spacing normalized",
+        "public delivery pointer wording normalized",
+        "internal delivery-location wording normalized"
+      ]
     },
     {
       "item_id": "MB14-OWN-P050",

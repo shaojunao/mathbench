@@ -9,8 +9,8 @@ This profile defines the minimum protocol that must be identical across models b
 - Harness commit: `35f9bcbe6820e01d0b1ce8e49286d50bc056320b`.
 - Item bank: `data/items.json` at the same commit.
 - Short-answer target bank: `data/short_targets/` at the same commit.
-- Record the exact item ID, item `version`, and SHA-256 of the serialized `statement` for every run.
-- Record the target-row SHA-256 and approval/fingerprint status for every short-answer item.
+- Record the exact item ID, item `version`, and statement SHA-256 for every run. The statement hash uses UTF-8 `json.dumps(statement, sort_keys=True, ensure_ascii=False)` with default separators, matching `short_target.fingerprint`.
+- For every short-answer item, record `target_sha256` (byte SHA-256 of the target JSON file), `target_digest` (`row["digest"]`, the SHA-256 of `header(row)`), and approval/fingerprint status.
 
 Any change to the harness commit, item statement, target bank, prompts, role models, tool set, budgets, or environment creates a new profile and cohort.
 
@@ -63,7 +63,7 @@ At harness commit `35f9bcb`, the public code uses:
 - `max_seconds = 7200` per item;
 - `max_tokens = 64000` per non-coach request and `8192` per coach request;
 - API timeout `950s` for non-coach clients and `90s` for the coach;
-- `max_retries = 1`.
+- `max_retries = 1` in the client configuration means 1 total attempt and 0 retries.
 
 There is no total token cap across the run, but there is a per-request output cap. `--effort` applies to all roles and requires the Chat Completions protocol. These values must be recorded; they are not inferred from wall time.
 
@@ -78,7 +78,7 @@ Commit `35f9bcb` enforces Lean-target grading after a short answer receives revi
 
 Therefore:
 
-1. A short-answer item without a valid approved target is **not benchmark-ready** under this profile. Classify it as `invalid-item` / `harness_blocked`, not as a model mathematical failure.
+1. A short-answer item without a valid approved target is **not benchmark-ready** under this profile. Classify it as `status="invalid-item"`, `stop_reason="invalid_item"`, and `outcome_class="target_unavailable"` (optionally `failure_types=["harness_blocked"]`), not as a model mathematical failure.
 2. `LEAN_ANSWER_UNSUPPORTED` is a grader/interface failure until the item and binder are shown to support the correct exact answer. Preserve the raw verdict and reason.
 3. Direct Worker natural-language results remain useful evidence, but they are a separate cohort and must not be relabeled as proof-harness `PASS`.
 
@@ -94,9 +94,11 @@ Always preserve `raw_verdict` from `status.json` and map it explicitly:
 | `LEAN_TARGET_PENDING` | `invalid-item` | `invalid_item` | `target_unavailable` | Item lacks a valid approved short target. |
 | `LEAN_ANSWER_UNSUPPORTED` | `failed` | `formalization_failure` | `answer_binding_unsupported` | Grader could not bind the submitted exact answer; inspect before attributing to the model. |
 | `INVALID_PROBLEM` | `invalid-item` | `invalid_item` | `invalid_problem` | Statement/target/rules were rejected as invalid. |
-| `INTERRUPTED` | `failed` | `harness_timeout` or `turn_cap` | `budget_timeout` or `harness_or_api_error` | Use the recorded exception, elapsed time, turn count, and grade artifacts to distinguish. |
+| `INTERRUPTED` | `failed` | `harness_timeout`, `turn_cap`, or `unknown` | `budget_timeout` or `harness_or_api_error` | Use `status.json`, `stats.json`, elapsed time, turn count, and grade artifacts to distinguish. Use `unknown` for non-budget interruptions such as API, validation, or runtime errors. |
 
 A `partial` result is not a success. Do not combine `complete`, `partial`, `failed`, and `invalid-item` into a single accuracy number without publishing all four counts. Keep `target_unavailable` and `answer_binding_unsupported` visible as non-mathematical outcome classes; never silently drop them or count them as mathematical errors.
+
+`status.json` is authoritative for the per-item error type. Both wall-clock deadline exhaustion and the turn cap record `error="TimeoutError"`; distinguish them with `stats.json` budget fields (`turns_used` / `elapsed_seconds`). `batch.py` aborts the remaining queue on `ApiError` and on uncaught `KeyError`; when `batch.jsonl` lacks an `error` field, use the per-item `status.json`.
 
 ## Preflight and known limitations
 
@@ -120,9 +122,9 @@ Formal-proof items may still show useful descriptive differences, but a strict p
 
 Each normalized record must include:
 
-- `run_id`, `item_id`, `item_statement_sha256`, item version, and target status/hash;
+- `run_id`, `item_id`, `item_statement_sha256`, item version, target status, target file hash, and target header digest;
 - model and effort for solver, reviewer, checker, coach, and formalizer;
-- channel and exact harness commit;
+- channel and exact harness commit (`harness.commit` is canonical; top-level `harness_version` is a legacy alias only);
 - solver/reviewer session mode, `pause_after_final`, reference mode, and tool set;
 - max seconds, max turns, per-request token cap, retry policy, and seed policy;
 - start/end timestamps, wall time, turns, tool calls, and token usage when visible;

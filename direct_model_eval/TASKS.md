@@ -6,6 +6,13 @@
 - [x] `MB14-OWN-P050` — exact closed form and complete proof delivered.
 - [x] `MB15-T4S-P002` — complete Lean proof delivered.
 
+## Harness readiness
+
+- [x] Freeze the `35f9bcb` benchmark profile, flags, budgets, and outcome mapping.
+- [x] Run the regression/comparability audit: 84 tests pass with 2 environmental skips; 155/450 short targets valid.
+- [ ] Provision pinned Lean/Mathlib and precompile every selected short target before matched runs.
+- [ ] Triage harness robustness findings: corrupt target rows, frozen-header compile loops, mixed citation/structure errors, and formalizer prompt formatting.
+
 ## Broad baseline
 
 - [ ] Import the 30-item step-5 run: item IDs/version, model/effort/tool-loop/time/turn configuration, per-item result, latency, failure type, and trace/artifact references.

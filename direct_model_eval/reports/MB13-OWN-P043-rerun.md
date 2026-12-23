@@ -1,7 +1,9 @@
 # MB13-OWN-P043 — Exact Closed Form for $P(K=4)$ for a Unit-Edge Square Antiprism
 
 **Model label:** `Kimi 3.2 high`
+
 **Execution mode:** `agent-direct` (direct model solving; no `scripts/proof/harness.py` and no external answer key, prior report, or reference proof used).
+
 **Solving boundary:** Solved fresh from the public problem statement only. Every geometric, algebraic, sign, and integral step is derived and certified from first principles below and by the accompanying self-contained scripts and certificates.
 **Final answer status:** **Exact closed form proved** (complete geometric reduction + exact finite algebraic/sign certificates + exact symbolic partial-fraction, antiderivative, and Laurent-limit proofs with all divergent coefficients proved identically zero), independently corroborated by deterministic quadrature and large-scale surface Monte Carlo.
 
@@ -477,4 +479,4 @@ Wrote certificates/answer_exact.json
 `
 
 ### Canonical hashes
-Inside this directory, `SHA256SUMS.txt` lists SHA-256 for every packaged file (excluding `SHA256SUMS.txt` itself). The canonical archive `MB13-OWN-P043-rerun-20261222.zip` and its external SHA-256 sidecar `MB13-OWN-P043-rerun-20261222.zip.sha256` are stored alongside this directory in the shared drive location `MB13-OWN-P043-rerun-20261222/`. Because a zip file's own hash cannot be embedded inside itself without circularity, canonical zip and sidecar hashes are published in the external `.sha256` sidecar and in the task thread final message.
+Inside this directory, `SHA256SUMS.txt` lists SHA-256 for every packaged file (excluding `SHA256SUMS.txt` itself). The canonical archive `MB13-OWN-P043-rerun-20261222.zip` and its external SHA-256 sidecar `MB13-OWN-P043-rerun-20261222.zip.sha256` are distributed with the canonical delivery package `MB13-OWN-P043-rerun-20261222/`. Because a zip file's own hash cannot be embedded inside itself without circularity, canonical zip and sidecar hashes are published in the external `.sha256` sidecar and in the external delivery record and repository manifest.
