@@ -4,7 +4,7 @@
 
 ## Overview
 
-[Architecture and diagrams](architecture.md) · [Contributing and repository rules](CONTRIBUTING.md) · [Step-5 review traces](evaluations/step5/README.md)
+[Architecture and diagrams](architecture.md) · [Contributing and repository rules](CONTRIBUTING.md) · [Direct-model evaluations](direct_model_eval/README.md) · [Step-5 legacy import](direct_model_eval/imports/step5-legacy-22/README.md) · [Step-5 review traces](evaluations/step5/README.md)
 
 The solver writes a natural-language proof. After review, a formalizer proves the fixed Lean goal and a fresh checker audits the submission. The architecture guide shows the revision paths and links to the separate direct-model evaluation workspace. Those records describe runs outside the proof harness.
 

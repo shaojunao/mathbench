@@ -1,0 +1,462 @@
+{
+  "format": "mathbench-step5-22-legacy-config/1",
+  "cohort": {
+    "comparability_cohort": "step5-legacy-nl-review-22-export",
+    "title": "Step-5 22-item legacy partial cohort (natural-language review export plus two formal items)",
+    "is_partial_cohort": true,
+    "is_complete_30_item_baseline": false,
+    "is_profile_matched_comparison_set": false,
+    "pool_with_35f9bcb_profile_runs": false,
+    "capability_ranking_allowed": false,
+    "overall_accuracy_computation_allowed": false,
+    "summary": "Imports the 22 published items from the ordered 30-item historical Step-5 campaign that had a completed final checker report. Not a complete 30-item baseline and not a 35f9bcb profile-matched comparison set."
+  },
+  "known_provenance": {
+    "model": "step-5",
+    "model_evidence": "index/README campaign model plus model='step-5' on all 6,355 retained response events and 1 response_error event (6,356 model fields total).",
+    "channel": "historical-step5-campaign",
+    "channel_semantics": "Cohort label assigned at import per legacy import convention; exact transport/channel is not supplied.",
+    "source_repository": "shaojunao/mathbench",
+    "source_commit": "41e8d7f1adba5e4629087a3dd590a8c8a96512c0",
+    "source_branch_at_audit": "main",
+    "source_export_repo_path": "evaluations/step5/",
+    "source_index_repo_path": "evaluations/step5/index.json",
+    "source_index_byte_sha256": "431d3daa63d1732d2afc624edaba0afc88155ef57243dae6e555c0cb6873fd08",
+    "source_readme_repo_path": "evaluations/step5/README.md",
+    "raw_copy_root": "evaluations/step5/",
+    "raw_path_mapping": "All artifact paths in JSON files are repository-root-relative and reference the existing tracked repository tree evaluations/step5/; no duplicated raw trace files are stored in this import.",
+    "raw_file_count": 71,
+    "item_bank_repo_path": "data/items.json",
+    "item_bank_commit": "41e8d7f1adba5e4629087a3dd590a8c8a96512c0",
+    "item_bank_byte_sha256": "33c9f69164173d2560ebb9fed7d8a08e872dbe0d20d21beab3a52290fbfea620",
+    "item_bank_item_count": 700,
+    "short_target_bank_repo_path": "data/short_targets/",
+    "short_target_bank_commit": "41e8d7f1adba5e4629087a3dd590a8c8a96512c0",
+    "short_target_bank_file_count": 155,
+    "target_verification_rule": "Approved iff target file exists, row['status']=='approved', row['source']==canonical statement SHA-256, and row['digest']==SHA-256(header(row)); identical to short_target.load.",
+    "schema_repo_path": "direct_model_eval/schemas/run-result.schema.json",
+    "schema_branch": "direct-model-eval-baseline",
+    "schema_commit": "2ad376f465ed4f7a79d2c2333b44f6e9d70cd13e",
+    "schema_byte_sha256": "9c3aa0c8aae921c0ed96b83b576b197aa7c246e65193cef1fee9d0d59ed057c6",
+    "schema_dialect": "JSON Schema Draft 2020-12",
+    "benchmark_profile_repo_path": "direct_model_eval/BENCHMARK_PROFILE.md",
+    "benchmark_profile_branch": "direct-model-eval-baseline",
+    "benchmark_profile_commit": "2ad376f465ed4f7a79d2c2333b44f6e9d70cd13e",
+    "benchmark_profile_byte_sha256": "4c71879f337d3a55c8296edbbfdf80ef6e84689185e92ae1e742331f8cb8affe",
+    "profile_reference_harness_commit": "35f9bcbe6820e01d0b1ce8e49286d50bc056320b",
+    "profile_reference_harness_commit_caveat": "35f9bcb is the frozen profile reference commit ONLY, never used as this legacy cohort's harness.commit.",
+    "data_and_evaluations_identical_between_source_and_schema_commits": true,
+    "audit_context": "Trace audit and Lean recheck evidence are embedded in this import; public summaries are maintained with the benchmark workspace.",
+    "independent_post_export_lean_recheck_environment": {
+      "lean_version": "v4.34.0-rc1",
+      "lean_commit": "3447a668783dbce1a8fdb97101dd067687b2b418",
+      "mathlib_version": "9b397f578e01b6d9c4f5d47fa72ed7a61447b76c"
+    },
+    "independent_post_export_lean_recheck_provenance_note": "Post-export independent recompilation evidence for P017 and P066 only; does not establish historical campaign Lean/Mathlib versions.",
+    "artifact_path_base": "repository-root"
+  },
+  "observed_in_retained_events": {
+    "total_retained_events": 12086,
+    "total_retained_response_events": 6355,
+    "total_retained_tool_result_events": 5551,
+    "sum_distinct_segments_across_items": 59,
+    "models_on_response_events": {
+      "step-5": 6355
+    },
+    "roles_evidenced_with_step5_in_response_events_cohort_wide": {
+      "solver": "step-5",
+      "reviewer": "step-5",
+      "checker": "step-5",
+      "formalizer": "step-5",
+      "coach": null
+    },
+    "observed_tools_cohort_wide": [
+      "cpp",
+      "lean_check",
+      "lean_search",
+      "python"
+    ],
+    "observed_tools_note": "Union of tools seen in retained tool_result events. Not the configured tool_set."
+  },
+  "campaign_settings": {
+    "harness.commit": {
+      "value": null,
+      "reason": "Exact campaign harness commit is not present in events.jsonl, checker.json, index.json, or README. Repository commit 41e8d7f1adba5e4629087a3dd590a8c8a96512c0 is the publication merge commit of the sanitized export and 2ad376f465ed4f7a79d2c2333b44f6e9d70cd13e is the benchmark-profile branch head; neither is evidenced as the campaign harness commit."
+    },
+    "harness_version": {
+      "value": null,
+      "reason": "Legacy harness_version alias is unknown because exact campaign harness version/commit is not supplied."
+    },
+    "effort": {
+      "value": null,
+      "reason": "Reasoning effort (--effort / model effort) is not recorded in exported events (response events carry model='step-5' only, no effort field) or campaign config."
+    },
+    "seed": {
+      "value": null,
+      "reason": "Seed value is not recorded in exported events or campaign config."
+    },
+    "harness.seed_policy": {
+      "value": null,
+      "reason": "Seed policy is not recorded in exported events or campaign config."
+    },
+    "started_at": {
+      "value": null,
+      "reason": "Absolute campaign start timestamps are not supplied; events contain only relative elapsed_s since first retained event of each item."
+    },
+    "ended_at": {
+      "value": null,
+      "reason": "Absolute campaign end timestamps are not supplied; events contain only relative elapsed_s."
+    },
+    "harness.solver_session": {
+      "value": null,
+      "reason": "Solver session flag (continue vs fresh) is not recorded in exported events/config; README notes traces predate configurable cross-draft sessions, but exact configured value is not supplied and is not inferred."
+    },
+    "harness.reviewer_session": {
+      "value": null,
+      "reason": "Reviewer session flag (continue vs fresh) is not recorded in exported events/config; exact configured value is not supplied and is not inferred."
+    },
+    "harness.checker_session": {
+      "value": null,
+      "reason": "Checker session flag is not recorded as configuration in exported events/config (a final review stage is observed, which does not prove the checker_session flag value)."
+    },
+    "harness.pause_after_final": {
+      "value": null,
+      "reason": "pause_after_final flag value is not recorded as configuration; observed final review events do not prove the configured flag value."
+    },
+    "harness.reference_mode": {
+      "value": null,
+      "reason": "Reference mode (no-reference vs with-reference) is not recorded in exported events/config."
+    },
+    "harness.max_seconds": {
+      "value": null,
+      "reason": "Configured per-item max_seconds budget is unknown; retained elapsed_s values are descriptive and must not be used to infer budgets."
+    },
+    "harness.max_turns": {
+      "value": null,
+      "reason": "Configured per-item max_turns budget is unknown; retained response-event counts must not be used to infer turn caps."
+    },
+    "harness.per_request_max_tokens": {
+      "value": null,
+      "reason": "Non-coach per-request max output tokens cap is unknown; observed output_tokens counts do not establish configured caps."
+    },
+    "harness.coach_per_request_max_tokens": {
+      "value": null,
+      "reason": "Coach per-request token cap is unknown."
+    },
+    "harness.max_retries": {
+      "value": null,
+      "reason": "Retry policy / max_retries is unknown (not recorded in exported events or config)."
+    },
+    "harness.tool_set": {
+      "value": null,
+      "reason": "Configured tool_set is not supplied. Observed tools in tool_result events (cpp, lean_check, lean_search, python cohort-wide) are recorded in legacy.observed_tools, not promoted to configured tool_set."
+    },
+    "harness.enable_cpp": {
+      "value": null,
+      "reason": "Configured enable_cpp flag is not supplied, even for items with observed cpp tool_result events."
+    },
+    "harness.lean_version": {
+      "value": null,
+      "reason": "Lean version used during the historical campaign is not recorded in exported events/config. The later independent post-export recheck used Lean v4.34.0-rc1 (commit 3447a668783dbce1a8fdb97101dd067687b2b418), which is recheck-environment provenance only and is not written to harness.lean_version."
+    },
+    "harness.mathlib_version": {
+      "value": null,
+      "reason": "Mathlib commit/version used during the historical campaign is not recorded in exported events/config. The later independent post-export recheck used Mathlib 9b397f578e01b6d9c4f5d47fa72ed7a61447b76c, which is recheck-environment provenance only."
+    },
+    "harness.api_timeout_seconds": {
+      "value": null,
+      "reason": "API timeout for non-coach clients is not supplied."
+    },
+    "harness.coach_api_timeout_seconds": {
+      "value": null,
+      "reason": "Coach API timeout is not supplied."
+    },
+    "channel_exact_transport": {
+      "value": null,
+      "reason": "Exact transport/channel (API protocol, provider endpoint, client implementation) is not supplied. channel='historical-step5-campaign' is an explicit cohort label only."
+    },
+    "harness.role_models.coach": {
+      "value": null,
+      "reason": "Coach model is never evidenced with a model field in retained events (the single coach_feedback event has no model field). Set to null."
+    },
+    "configured_role_models_all_roles": {
+      "value": null,
+      "reason": "Campaign-configured role model assignments (solver/reviewer/checker/coach/formalizer flags, e.g. case.json) are not supplied. Per-item harness.role_models in runs.jsonl reports only roles directly evidenced with model='step-5' in retained response events."
+    },
+    "campaign_full_ordered_30_item_ids": {
+      "value": null,
+      "reason": "The complete ordered 30-item campaign ID queue is not supplied: eight positions (11, 12, 13, 22, 25, 28, 29, 30) are omitted and their item IDs are not inferred."
+    },
+    "campaign_omitted_records": {
+      "value": null,
+      "reason": "For omitted positions 11, 12, 13, 22, 25, 28, 29, 30: item IDs, outcomes, checker verdicts, stop reasons, and artifacts are all absent and set to null."
+    },
+    "native_harness_status_files": {
+      "value": null,
+      "reason": "Native harness per-run files (case.json, status.json, stats.json, batch.jsonl, full run directories) are not included in this export; only sanitized events.jsonl, submission.md, checker.json (plus formalization.md / recheck.json) and index.json/README.md are present."
+    },
+    "item_version_at_campaign_time_separate_string": {
+      "value": null,
+      "reason": "Campaign-time item version string is not separately recorded in run metadata; item.version in runs.jsonl/items.jsonl is taken from data/items.json at export commit 41e8d7f, corroborated for statement text by checker problem_sha256 equality on 22/22 items."
+    }
+  },
+  "unknown_campaign_settings": {
+    "harness.commit": null,
+    "harness_version": null,
+    "effort": null,
+    "seed": null,
+    "harness.seed_policy": null,
+    "started_at": null,
+    "ended_at": null,
+    "harness.solver_session": null,
+    "harness.reviewer_session": null,
+    "harness.checker_session": null,
+    "harness.pause_after_final": null,
+    "harness.reference_mode": null,
+    "harness.max_seconds": null,
+    "harness.max_turns": null,
+    "harness.per_request_max_tokens": null,
+    "harness.coach_per_request_max_tokens": null,
+    "harness.max_retries": null,
+    "harness.tool_set": null,
+    "harness.enable_cpp": null,
+    "harness.lean_version": null,
+    "harness.mathlib_version": null,
+    "harness.api_timeout_seconds": null,
+    "harness.coach_api_timeout_seconds": null,
+    "channel_exact_transport": null,
+    "harness.role_models.coach": null,
+    "configured_role_models_all_roles": null,
+    "campaign_full_ordered_30_item_ids": null,
+    "campaign_omitted_records": null,
+    "native_harness_status_files": null,
+    "item_version_at_campaign_time_separate_string": null
+  },
+  "unknown_setting_reasons": {
+    "harness.commit": "Exact campaign harness commit is not present in events.jsonl, checker.json, index.json, or README. Repository commit 41e8d7f1adba5e4629087a3dd590a8c8a96512c0 is the publication merge commit of the sanitized export and 2ad376f465ed4f7a79d2c2333b44f6e9d70cd13e is the benchmark-profile branch head; neither is evidenced as the campaign harness commit.",
+    "harness_version": "Legacy harness_version alias is unknown because exact campaign harness version/commit is not supplied.",
+    "effort": "Reasoning effort (--effort / model effort) is not recorded in exported events (response events carry model='step-5' only, no effort field) or campaign config.",
+    "seed": "Seed value is not recorded in exported events or campaign config.",
+    "harness.seed_policy": "Seed policy is not recorded in exported events or campaign config.",
+    "started_at": "Absolute campaign start timestamps are not supplied; events contain only relative elapsed_s since first retained event of each item.",
+    "ended_at": "Absolute campaign end timestamps are not supplied; events contain only relative elapsed_s.",
+    "harness.solver_session": "Solver session flag (continue vs fresh) is not recorded in exported events/config; README notes traces predate configurable cross-draft sessions, but exact configured value is not supplied and is not inferred.",
+    "harness.reviewer_session": "Reviewer session flag (continue vs fresh) is not recorded in exported events/config; exact configured value is not supplied and is not inferred.",
+    "harness.checker_session": "Checker session flag is not recorded as configuration in exported events/config (a final review stage is observed, which does not prove the checker_session flag value).",
+    "harness.pause_after_final": "pause_after_final flag value is not recorded as configuration; observed final review events do not prove the configured flag value.",
+    "harness.reference_mode": "Reference mode (no-reference vs with-reference) is not recorded in exported events/config.",
+    "harness.max_seconds": "Configured per-item max_seconds budget is unknown; retained elapsed_s values are descriptive and must not be used to infer budgets.",
+    "harness.max_turns": "Configured per-item max_turns budget is unknown; retained response-event counts must not be used to infer turn caps.",
+    "harness.per_request_max_tokens": "Non-coach per-request max output tokens cap is unknown; observed output_tokens counts do not establish configured caps.",
+    "harness.coach_per_request_max_tokens": "Coach per-request token cap is unknown.",
+    "harness.max_retries": "Retry policy / max_retries is unknown (not recorded in exported events or config).",
+    "harness.tool_set": "Configured tool_set is not supplied. Observed tools in tool_result events (cpp, lean_check, lean_search, python cohort-wide) are recorded in legacy.observed_tools, not promoted to configured tool_set.",
+    "harness.enable_cpp": "Configured enable_cpp flag is not supplied, even for items with observed cpp tool_result events.",
+    "harness.lean_version": "Lean version used during the historical campaign is not recorded in exported events/config. The later independent post-export recheck used Lean v4.34.0-rc1 (commit 3447a668783dbce1a8fdb97101dd067687b2b418), which is recheck-environment provenance only and is not written to harness.lean_version.",
+    "harness.mathlib_version": "Mathlib commit/version used during the historical campaign is not recorded in exported events/config. The later independent post-export recheck used Mathlib 9b397f578e01b6d9c4f5d47fa72ed7a61447b76c, which is recheck-environment provenance only.",
+    "harness.api_timeout_seconds": "API timeout for non-coach clients is not supplied.",
+    "harness.coach_api_timeout_seconds": "Coach API timeout is not supplied.",
+    "channel_exact_transport": "Exact transport/channel (API protocol, provider endpoint, client implementation) is not supplied. channel='historical-step5-campaign' is an explicit cohort label only.",
+    "harness.role_models.coach": "Coach model is never evidenced with a model field in retained events (the single coach_feedback event has no model field). Set to null.",
+    "configured_role_models_all_roles": "Campaign-configured role model assignments (solver/reviewer/checker/coach/formalizer flags, e.g. case.json) are not supplied. Per-item harness.role_models in runs.jsonl reports only roles directly evidenced with model='step-5' in retained response events.",
+    "campaign_full_ordered_30_item_ids": "The complete ordered 30-item campaign ID queue is not supplied: eight positions (11, 12, 13, 22, 25, 28, 29, 30) are omitted and their item IDs are not inferred.",
+    "campaign_omitted_records": "For omitted positions 11, 12, 13, 22, 25, 28, 29, 30: item IDs, outcomes, checker verdicts, stop reasons, and artifacts are all absent and set to null.",
+    "native_harness_status_files": "Native harness per-run files (case.json, status.json, stats.json, batch.jsonl, full run directories) are not included in this export; only sanitized events.jsonl, submission.md, checker.json (plus formalization.md / recheck.json) and index.json/README.md are present.",
+    "item_version_at_campaign_time_separate_string": "Campaign-time item version string is not separately recorded in run metadata; item.version in runs.jsonl/items.jsonl is taken from data/items.json at export commit 41e8d7f, corroborated for statement text by checker problem_sha256 equality on 22/22 items."
+  },
+  "fixed_import_mappings": {
+    "run_id_template": "step5-legacy-<item_id>",
+    "model": "step-5",
+    "channel": "historical-step5-campaign",
+    "comparability_cohort": "step5-legacy-nl-review-22-export",
+    "campaign_order": "Order of records in evaluations/step5/index.json (campaign positions strictly increasing, not re-sorted by item_id).",
+    "raw_verdict_and_checker_verdict": "checker.json.verdict (preserves checker GAP on P017 and checker ACCEPT on P066).",
+    "legacy.campaign_outcome": "index.outcome (ACCEPT=16, PASS=2, GAP=4).",
+    "status_stop_reason_outcome_class_rules": {
+      "16 historical short-answer ACCEPT": {
+        "status": "complete",
+        "stop_reason": "completed",
+        "outcome_class": "unknown",
+        "legacy.target_enforced": false,
+        "meaning_of_complete": "Exported campaign record completed only; not a 35f9bcb proof-harness PASS."
+      },
+      "4 historical short-answer GAP": {
+        "status": "partial",
+        "stop_reason": "checker_failure",
+        "outcome_class": "unknown",
+        "legacy.target_enforced": false
+      },
+      "MB14-T4S-P017": {
+        "status": "partial",
+        "stop_reason": "checker_failure",
+        "outcome_class": "final_gap_paused",
+        "raw_verdict": "GAP",
+        "checker.verdict": "GAP",
+        "legacy.campaign_outcome": "PASS",
+        "adjudication": {
+          "verdict": "PASS",
+          "basis": "recheck.json plus independent post-export Lean recompilation",
+          "source_sha256": "99ec5c52b4915a208e30c80e6a645a1e4909e4de286cf8485d5b1ae79d00873e"
+        },
+        "note": "outcome_class final_gap_paused is only the closest schema class for the original checker GAP; campaign outcome was adjudicated PASS."
+      },
+      "MB15-T4S-P066": {
+        "status": "complete",
+        "stop_reason": "completed",
+        "outcome_class": "pass",
+        "raw_verdict": "ACCEPT",
+        "checker.verdict": "ACCEPT",
+        "legacy.campaign_outcome": "PASS",
+        "note": "Checker ACCEPT plus successful Lean grading; remains in the legacy cohort."
+      },
+      "MB13-OWN-P043": {
+        "failure_types": [
+          "answer_format_anomaly"
+        ],
+        "note": "Preserved final expression has an unmatched closing parenthesis despite historical ACCEPT; text unchanged."
+      }
+    },
+    "null_policy": "Unknown provenance fields are null where the schema permits and carry explicit reasons in metadata_gaps, legacy.null_field_reasons (per run record), and config.json.",
+    "deviations_from_generic_35f9bcb_status_table": [
+      "The 13 missing-target historical short items are not reclassified to invalid-item/target_unavailable; they keep legacy status classes per legacy import conventions.",
+      "The 4 historical short GAP records use outcome_class='unknown' per legacy import convention rather than the generic profile GAP row's final_gap_paused.",
+      "Historical short ACCEPT records use status='complete' to mean the exported record completed with outcome_class='unknown', explicitly not profile PASS."
+    ]
+  },
+  "omitted_campaign": {
+    "campaign_size": 30,
+    "exported_count": 22,
+    "omitted_count": 8,
+    "omitted_positions": [
+      11,
+      12,
+      13,
+      22,
+      25,
+      28,
+      29,
+      30
+    ],
+    "omission_reason_from_readme": "The historical export includes all items with a completed final checker report in the ordered 30-item campaign; items without a completed report are omitted.",
+    "omitted_entries": [
+      {
+        "campaign_index": 11,
+        "item_id": null,
+        "campaign_outcome": null,
+        "checker_verdict": null,
+        "stop_reason": null,
+        "artifacts": null,
+        "reason": "Position omitted from published export; item ID, outcomes, stop reason, and artifacts are unknown and were not inferred."
+      },
+      {
+        "campaign_index": 12,
+        "item_id": null,
+        "campaign_outcome": null,
+        "checker_verdict": null,
+        "stop_reason": null,
+        "artifacts": null,
+        "reason": "Position omitted from published export; item ID, outcomes, stop reason, and artifacts are unknown and were not inferred."
+      },
+      {
+        "campaign_index": 13,
+        "item_id": null,
+        "campaign_outcome": null,
+        "checker_verdict": null,
+        "stop_reason": null,
+        "artifacts": null,
+        "reason": "Position omitted from published export; item ID, outcomes, stop reason, and artifacts are unknown and were not inferred."
+      },
+      {
+        "campaign_index": 22,
+        "item_id": null,
+        "campaign_outcome": null,
+        "checker_verdict": null,
+        "stop_reason": null,
+        "artifacts": null,
+        "reason": "Position omitted from published export; item ID, outcomes, stop reason, and artifacts are unknown and were not inferred."
+      },
+      {
+        "campaign_index": 25,
+        "item_id": null,
+        "campaign_outcome": null,
+        "checker_verdict": null,
+        "stop_reason": null,
+        "artifacts": null,
+        "reason": "Position omitted from published export; item ID, outcomes, stop reason, and artifacts are unknown and were not inferred."
+      },
+      {
+        "campaign_index": 28,
+        "item_id": null,
+        "campaign_outcome": null,
+        "checker_verdict": null,
+        "stop_reason": null,
+        "artifacts": null,
+        "reason": "Position omitted from published export; item ID, outcomes, stop reason, and artifacts are unknown and were not inferred."
+      },
+      {
+        "campaign_index": 29,
+        "item_id": null,
+        "campaign_outcome": null,
+        "checker_verdict": null,
+        "stop_reason": null,
+        "artifacts": null,
+        "reason": "Position omitted from published export; item ID, outcomes, stop reason, and artifacts are unknown and were not inferred."
+      },
+      {
+        "campaign_index": 30,
+        "item_id": null,
+        "campaign_outcome": null,
+        "checker_verdict": null,
+        "stop_reason": null,
+        "artifacts": null,
+        "reason": "Position omitted from published export; item ID, outcomes, stop reason, and artifacts are unknown and were not inferred."
+      }
+    ],
+    "present_campaign_positions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24,
+      26,
+      27
+    ]
+  },
+  "target_coverage_and_comparability": {
+    "short_answer_exported": 20,
+    "short_answer_approved_targets_now": 7,
+    "short_answer_missing_targets_now": 13,
+    "formal_proof_exported": 2,
+    "short_accept_without_approved_target": 11,
+    "short_gap_without_approved_target": 2,
+    "bank_wide_short_target_coverage_context": "At profile commit 35f9bcb, 155/450 short-answer items have approved targets (34.44%) with skew toward easier tiers; targetless items cannot be dropped post hoc as an unbiased sample.",
+    "required_for_complete_30_item_baseline": "The eight omitted campaign records (positions 11, 12, 13, 22, 25, 28, 29, 30) plus exact campaign configuration are required for a complete 30-item baseline. A strict comparison with 35f9bcb profile runs additionally requires a matched rerun under the frozen profile."
+  },
+  "artifact_path_base": "repository-root",
+  "repository_layout": {
+    "final_import_directory": "direct_model_eval/imports/step5-legacy-22/",
+    "artifact_path_base": "repository-root",
+    "artifact_paths_prefix": "evaluations/step5/",
+    "duplicates_raw_traces": false,
+    "manifest_path": "direct_model_eval/imports/step5-legacy-22/SHA256SUMS",
+    "manifest_entry_count": 81,
+    "manifest_scope": "All 10 files in the final import directory except SHA256SUMS (README.md, config.json, items.jsonl, runs.jsonl, summary.json, import_report.md, and four files under reports/), plus all 71 files under evaluations/step5/. Paths are repository-root-relative.",
+    "historical_source_package_manifest_entries": 76,
+    "historical_source_package_manifest_note": "The external reviewed source package had a 76-entry SHA256SUMS covering its 71-file raw/ mirror plus 5 JSON/Markdown files. That count is historical provenance only; the repository-layout manifest in this import has 81 entries."
+  }
+}

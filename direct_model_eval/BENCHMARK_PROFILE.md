@@ -17,7 +17,7 @@ Any change to the harness commit, item statement, target bank, prompts, role mod
 ## Validation status at `35f9bcb`
 
 - Full `tests/` suite: 84 tests, 0 failures, 0 errors, 2 skipped Linux-isolation tests; exit 0. Unit tests mock Lean; they do not compile the real target bank.
-- Live Lean execution was not exercised because the audit sandbox had no Lean/Lake/Mathlib. At `35f9bcb`, both single and batch CLIs require `leanenv.available()` before creating a run, even for short-answer items. A pinned Lean/Mathlib environment is therefore a hard prerequisite for every profile run.
+- The initial regression audit did not exercise live Lean because its environment had no Lean/Lake/Mathlib. A subsequent Step-5 preflight compiled all seven available short-target headers and both formal-item headers on pinned Lean/Mathlib; see `imports/step5-legacy-22/reports/step5-22-target-preflight.md`. This does not compile the full target bank or prove semantic fidelity. At `35f9bcb`, both single and batch CLIs require `leanenv.available()` before creating a run, even for short-answer items. A pinned Lean/Mathlib environment is therefore a hard prerequisite for every profile run.
 - Focused proof-flow suite: 41 tests passed, including all 21 `HarnessFlowTests`.
 - Item bank: 700 items = 450 short-answer + 250 formal-proof.
 - Short-target bank: 155 approved target files; all 155 match the item statement fingerprint and target digest; 0 stale/invalid/orphan targets.
@@ -130,5 +130,5 @@ Each normalized record must include:
 - start/end timestamps, wall time, turns, tool calls, and token usage when visible;
 - raw verdict, normalized status, outcome class, stop reason, checker evidence, and failure types;
 - Lean/Mathlib versions and compiler result when applicable;
-- artifact paths and SHA-256 hashes;
+- artifact paths, their path base, and SHA-256 hashes (the Step-5 legacy import uses repository-root-relative paths);
 - comparability cohort and any unresolved metadata gaps.

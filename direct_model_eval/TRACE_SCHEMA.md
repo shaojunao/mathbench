@@ -10,7 +10,7 @@ Each run should emit a JSONL trace with these fields:
 - `event`: model output, tool call, tool result, checker feedback, reviewer feedback, stop
 - `checker`: name, verdict, evidence, whether it checks the exact statement
 - `stop_reason`: model voluntary stop / harness timeout / turn cap / checker failure / formalization failure / statement mismatch / invalid item / completed / unknown
-- `artifacts`: relative filenames and SHA-256 hashes
+- `artifacts`: filenames and SHA-256 hashes; normalized repository records use repository-root-relative paths unless the importing cohort explicitly documents another base
 - `raw_verdict`, `outcome_class`, and `status`: complete / partial / failed / invalid-item (`final_status` in prose maps to `status`)
 - `harness`: solver/reviewer session mode, `pause_after_final`, reference mode, role models, budgets, and toolchain
 - `item`: item version, short-target approval/fingerprint status, target file hash, and target header digest, or `not_applicable`
