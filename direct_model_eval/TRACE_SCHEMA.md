@@ -11,7 +11,7 @@ Each run should emit a JSONL trace with these fields:
 - `checker`: name, verdict, evidence, whether it checks the exact statement
 - `stop_reason`: model voluntary stop / harness timeout / turn cap / checker failure / formalization failure / statement mismatch / invalid item / completed
 - `artifacts`: relative filenames and SHA-256 hashes
-- `raw_verdict` and `final_status`: complete / partial / failed / invalid-item
+- `raw_verdict`, `outcome_class`, and `final_status`: complete / partial / failed / invalid-item
 - `harness_flags`: solver/reviewer session mode, `pause_after_final`, reference mode, and role models
 - `item_target`: short-target approval/fingerprint status and hash, or `not_applicable`
 

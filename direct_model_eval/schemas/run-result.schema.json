@@ -14,7 +14,8 @@
     "harness",
     "item",
     "comparability_cohort",
-    "item_statement_sha256"
+    "item_statement_sha256",
+    "outcome_class"
   ],
   "properties": {
     "run_id": {
@@ -412,6 +413,19 @@
         "output",
         "reasoning",
         "total"
+      ]
+    },
+    "outcome_class": {
+      "enum": [
+        "pass",
+        "final_gap_paused",
+        "review_incomplete_paused",
+        "target_unavailable",
+        "answer_binding_unsupported",
+        "invalid_problem",
+        "budget_timeout",
+        "harness_or_api_error",
+        "unknown"
       ]
     }
   }
