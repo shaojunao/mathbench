@@ -198,6 +198,42 @@ class AnswerBindingTests(unittest.TestCase):
         for clause in ("0 ≤", "≠ 0", "MBTarget MBAnswer"):
             self.assertIn(clause, goal)
 
+    def test_rational_answers_bind_with_nonzero_denominator(self):
+        for ty in ("ℚ", "ℝ", "ℂ"):
+            with self.subTest(ty=ty):
+                bound = harness.short_target.bind(
+                    SHORT_ITEM, {"type": ty, "predicate": "answer = 2"},
+                    "Rational(1, 2)",
+                )
+                context = harness.leanenv.header_for(bound)
+                goal = harness.leanenv.theorem_decl(bound)
+                self.assertIn(f"noncomputable def MBAnswer : {ty} :=", context)
+                self.assertIn(f"(1 : {ty}) / (2 : {ty})", context)
+                self.assertIn(f"(2 : {ty}) ≠ 0", goal)
+
+    def test_gamma_answers_bind_to_the_target_codomain(self):
+        for ty, name in (("ℝ", "Real.Gamma"), ("ℂ", "Complex.Gamma")):
+            with self.subTest(ty=ty):
+                bound = harness.short_target.bind(
+                    SHORT_ITEM, {"type": ty, "predicate": "answer = 2"},
+                    "gamma(3)",
+                )
+                self.assertIn(f"{name} (3 : {ty})", harness.leanenv.header_for(bound))
+
+    def test_p083_target_uses_x_in_the_linear_term(self):
+        items = json.loads((ROOT / "data" / "items.json").read_text(encoding="utf8"))
+        item = next(item for item in items if item["id"] == "MB13-OWN-P083")
+        row = harness.short_target.load(item)
+        self.assertIsNotNone(row)
+        self.assertIn(
+            "3 * (((z.1 : ℤ) ^ 2 - 1) ^ 4) * (z.2.1 : ℤ) +",
+            row["predicate"],
+        )
+        self.assertNotIn(
+            "3 * (((z.1 : ℤ) ^ 2 - 1) ^ 4) * (z.2.2 : ℤ) +",
+            row["predicate"],
+        )
+
     def test_invalid_answer_cannot_redefine_goal(self):
         for expr in ("MBTarget", "by sorry", "4 # answer", "4.0", "f(4)", "6//2"):
             with self.assertRaises(ValueError):
