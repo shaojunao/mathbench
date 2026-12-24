@@ -218,7 +218,46 @@ class AnswerBindingTests(unittest.TestCase):
                     SHORT_ITEM, {"type": ty, "predicate": "answer = 2"},
                     "gamma(3)",
                 )
-                self.assertIn(f"{name} (3 : {ty})", harness.leanenv.header_for(bound))
+                context = harness.leanenv.header_for(bound)
+                goal = harness.leanenv.theorem_decl(bound)
+                self.assertIn(f"{name} (3 : {ty})", context)
+                self.assertIn(f"(∀ n : ℕ, ((3 : {ty})) ≠ -(n : {ty}))", goal)
+
+    def test_gamma_poles_carry_a_non_pole_domain_obligation(self):
+        for ty in ("ℝ", "ℂ"):
+            for expr in ("gamma(0)", "gamma(-1)", "gamma(Rational(-2, 1))",
+                         "gamma(1 - 1)"):
+                with self.subTest(ty=ty, expr=expr):
+                    bound = harness.short_target.bind(
+                        SHORT_ITEM, {"type": ty, "predicate": "answer = 0"}, expr,
+                    )
+                    goal = harness.leanenv.theorem_decl(bound)
+                    self.assertIn("(∀ n : ℕ,", goal)
+                    self.assertIn(f"≠ -(n : {ty})", goal)
+
+    def test_special_function_calls_reject_unsupported_shapes(self):
+        for expr in ("Rational(1)", "Rational(1, 2, 3)", "Rational(1.0, 2)",
+                     "Rational(True, 2)", "Rational(1 + 1, 2)",
+                     "Rational(sqrt(4), 2)"):
+            with self.subTest(expr=expr):
+                with self.assertRaises(ValueError):
+                    harness.short_target.bind(
+                        SHORT_ITEM, {"type": "ℚ", "predicate": "answer = 2"}, expr,
+                    )
+        for expr in ("gamma()", "gamma(1, 2)", "gamma(x=3)", "math.gamma(1)",
+                     "gamma(3)(4)"):
+            with self.subTest(expr=expr):
+                with self.assertRaises(ValueError):
+                    harness.short_target.bind(
+                        SHORT_ITEM, {"type": "ℝ", "predicate": "answer = 2"}, expr,
+                    )
+        for ty in ("ℕ", "ℤ"):
+            with self.subTest(ty=ty):
+                with self.assertRaises(ValueError):
+                    harness.short_target.bind(
+                        SHORT_ITEM, {"type": ty, "predicate": "answer = 2"},
+                        "Rational(4, 2)",
+                    )
 
     def test_p083_target_uses_x_in_the_linear_term(self):
         items = json.loads((ROOT / "data" / "items.json").read_text(encoding="utf8"))
@@ -233,6 +272,20 @@ class AnswerBindingTests(unittest.TestCase):
             "3 * (((z.1 : ℤ) ^ 2 - 1) ^ 4) * (z.2.2 : ℤ) +",
             row["predicate"],
         )
+
+    def test_p083_small_prime_count_matches_public_statement(self):
+        p = 7
+        public_count = 0
+        old_target_count = 0
+        for t in range(p):
+            for x in range(p):
+                for y in range(p):
+                    a = (t * t - 1) ** 4
+                    b = (t * t - 1) ** 5 * (7 - 3 * t * t)
+                    public_count += (y * y - (x ** 3 - 3 * a * x + b)) % p == 0
+                    old_target_count += (y * y - (x ** 3 - 3 * a * y + b)) % p == 0
+        self.assertEqual(public_count, 39)
+        self.assertEqual(old_target_count, 32)
 
     def test_invalid_answer_cannot_redefine_goal(self):
         for expr in ("MBTarget", "by sorry", "4 # answer", "4.0", "f(4)", "6//2"):

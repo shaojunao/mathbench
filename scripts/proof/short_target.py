@@ -82,7 +82,9 @@ def bind(item, row, answer):
                 and isinstance(n.func, ast.Name) and n.func.id == "gamma"
                 and len(n.args) == 1 and not n.keywords):
             name = "Real.Gamma" if ty == "ℝ" else "Complex.Gamma"
-            return f"({name} {term(n.args[0])})"
+            arg = term(n.args[0])
+            guards.append(f"(∀ n : ℕ, ({arg}) ≠ -(n : {ty}))")
+            return f"({name} {arg})"
         if (ty == "ℝ" and isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
                 and len(n.args) == 1 and not n.keywords):
             fn = n.func.id
