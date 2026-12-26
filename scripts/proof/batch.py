@@ -32,6 +32,9 @@ def main(argv=None):
     for index, item in enumerate(args.items, 1):
         name = f"{args.batch}_{index}_{item}"
         options = [item, name, "--no-reference", "--model", args.model]
+        options.extend(["--solver-mode", args.solver_mode, "--researchers", str(args.researchers)])
+        if args.researcher:
+            options.extend(["--researcher", args.researcher])
         options.extend(["--solver-session", args.solver_session, "--reviewer-session", args.reviewer_session])
         if args.pause_after_final:
             options.append("--pause-after-final")

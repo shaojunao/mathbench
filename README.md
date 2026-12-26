@@ -106,6 +106,7 @@ Each role has its own conversation. Omitted model flags inherit the solver's mod
 | Role | Model option | Environment variable prefix |
 | --- | --- | --- |
 | Solver | `--model` or `--solver` | `MB_SOLVER_` |
+| Optional researcher | `--researcher` | `MB_RESEARCHER_` |
 | Coach | `--coach` | `MB_COACH_` |
 | Reviewer | `--reviewer` | `MB_REVIEWER_` |
 | Final checker | `--checker` | `MB_CHECKER_` |
@@ -130,6 +131,8 @@ For a sequential batch, use the no-reference mode. The runner gives each item a 
 ```
 
 ### Review and revision
+
+Single and batch runs default to one solver. Add `--solver-mode swarm --researchers 2` to let the solver delegate subtasks to up to two researchers during natural-language drafting. The limit is 1–3 (default 3). Researchers inherit the solver client unless you specify a researcher model or endpoint. An explicit researcher model uses the researcher settings with the usual global fallback. All participants share the item deadline and solver round budget. Parallel calls can increase spending. See [team coordination](architecture.md#solver-team).
 
 A short answer starts with `PROOF:` followed by a nonempty argument and ends with `FINAL ANSWER:` and the answer on a separate final line. Single and batch runs accept independent `--solver-session` and `--reviewer-session` options. Both default to `continue` within a problem. Use `fresh` to reset that role on each revision. A fresh solver receives the task, previous draft and feedback. Reviewers always receive the current draft and unresolved gap checklist. Short-answer reviews cover each blank-line-separated paragraph. Formal reviews cover each lemma, its dependencies and the final node. Both also check computations, completeness and the conclusion, including answer format.
 
@@ -354,6 +357,8 @@ python -m venv .venv
 检查员须引用原题要求，比较实际求解目标，独立核算关键步骤，检查遗漏和结论。程序核对引文是否出自题面，语义判断由模型完成。默认终审发现漏洞时自动退修并重新验收。单题或批量命令加 `--pause-after-final` 后，每题只终审一轮，通过即结束，发现漏洞以 GAP 暂停，报告无法校验以 REVIEW_INCOMPLETE 暂停。其他题目继续运行。终审前的普通复核仍可退修。题面缺失时记录 `INVALID_PROBLEM`。终审记录保存在 `final<n>.json`，包含题面与提交内容的摘要。新增调用计入原有时间、轮次和用量统计。
 
 ### 逐项复核（短答题与 Lean 证明题共用）
+
+单题和批量运行默认使用单解题员。加上 `--solver-mode swarm --researchers 2`，主解题员可在自然语言证明阶段按需并行分工，最多保留两名研究员。人数上限可设为 1 至 3，默认上限为 3。研究员默认沿用解题员配置，也可用 `--researcher` 指定模型。全组共享单题时限和调用轮次，并行可能增加实际费用。跨稿会话设置同时控制研究员和任务板。复核、Lean 验收和终审流程保持独立。
 
 `scripts/proof/harness.py` 默认让解题员与复核员分别延续各自的对话。单题和批量均可用 `--solver-session fresh` 或 `--reviewer-session fresh` 分别关闭跨稿会话，改用 `continue` 可开启。新会话仍传递上一稿和反馈给解题员，历史 GAP 仍须逐条核销。复核员读取原题和完整提交稿。有解析时先读参考解析，无解析时独立核查。
 

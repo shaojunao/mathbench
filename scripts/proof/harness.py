@@ -1,5 +1,7 @@
 """Shared controller. Only the worker receives Python jobs."""
 import argparse
+import copy
+import threading
 import json
 import os
 from pathlib import Path
@@ -110,6 +112,10 @@ def client_model(api):
 
 
 def add_session_options(parser):
+    parser.add_argument("--solver-mode", choices=("single", "swarm"), default="single")
+    parser.add_argument("--researchers", type=int, choices=(1, 2, 3), default=3,
+                        help="Maximum open researchers in swarm mode")
+    parser.add_argument("--researcher", help="Researcher model ID (defaults to solver)")
     for role in ("solver", "reviewer"):
         parser.add_argument(f"--{role}-session", choices=("continue", "fresh"),
                             default="continue", help=f"{role} history across drafts (default: continue)")
@@ -140,6 +146,10 @@ class Run:
         self.pending_gaps = {}
         self.revision_source = None
         self.solver_session = self.reviewer_session = "continue"
+        self.solver_mode = "single"
+        self.researchers = 3
+        self.researcher = self.swarm = None
+        self.run_lock = threading.Lock()
         self.pause_after_final = False
         self.stats = RunStats(
             directory / "stats.json",
@@ -162,11 +172,13 @@ class Run:
         return left
 
     def log(self, **event):
-        with (self.d / "events.jsonl").open("a", encoding="utf8") as f:
+        with self.run_lock, (self.d / "events.jsonl").open("a", encoding="utf8") as f:
             print(json.dumps(dict(time=time.time(), **event)), file=f)
 
     @staticmethod
     def logical_role(role):
+        if role.startswith("research_"):
+            return role.split("-", 1)[0]
         if role.startswith("formalize"):
             return "formalizer"
         if role.startswith("draft"):
@@ -198,15 +210,31 @@ class Run:
             time.sleep(min(.25, self.remaining()))
         return path.read_text(encoding="utf8")
 
-    def ask(self, role, prompt):
+    def ask(self, role, prompt, *, researcher=None):
         draft = role.startswith("draft")
         formal = role.startswith("formalize")
         logical = self.logical_role(role)
-        api = {"formalizer": self.formalizer, "solver": self.solver,
-               "checker": self.checker, "reviewer": self.referee}[logical]
         specs = [LEAN_CHECK_TOOL, lean_search_tool(False)] if formal else compute_specs(self.enable_cpp)
+        system = FORMAL if formal else SYSTEM
+        if researcher:
+            from swarm import BOARD, RESEARCHER
+            api = copy.copy(self.researcher or self.solver)
+            logical = "researcher"
+            specs.append(BOARD)
+            system += "\n" + RESEARCHER
+        else:
+            api = {"formalizer": self.formalizer, "solver": self.solver,
+                   "checker": self.checker, "reviewer": self.referee}[logical]
+        if draft and self.solver_mode == "swarm":
+            from swarm import BOARD, LEADER, Swarm
+            if self.swarm is None:
+                self.swarm = Swarm(self, role)
+            specs.extend([BOARD, self.swarm.team])
+            system += LEADER
         messages = []
-        if draft and self.solver_session == "continue":
+        if researcher:
+            messages = self.swarm.histories[researcher]
+        elif draft and self.solver_session == "continue":
             messages = self.solver_messages
         elif logical == "reviewer" and self.reviewer_session == "continue":
             messages = self.reviewer_messages
@@ -222,16 +250,19 @@ class Run:
                 if monitor and len(messages) > initial_size:
                     monitor.inject(messages, self.turns, self.log)
                 self.remaining()
-                self.turns += 1
-                self.stats.set_turns(self.turns)
-                key = f"{role}-{self.turns}"
+                with self.run_lock:
+                    if self.turns >= self.max_turns or (researcher and self.swarm.stop.is_set()):
+                        raise TimeoutError("Research stopped or turn limit reached")
+                    self.turns += 1
+                    self.stats.set_turns(self.turns)
+                    key = f"{role}-{self.turns}"
                 try:
                     api.timeout = min(950, self.remaining())
                 except (AttributeError, TypeError):
                     pass
                 started = time.monotonic()
                 try:
-                    r = api.complete(system=FORMAL if formal else SYSTEM,
+                    r = api.complete(system=system,
                                      messages=messages, tools=specs)
                 except BaseException as exc:
                     self.stats.record_call(logical, client_model(api), None,
@@ -255,8 +286,12 @@ class Run:
                     text = str(r.get("text") or "").strip()
                     if not text or "<tool_call" in text:
                         raise RuntimeError("Invalid submission")
-                    write(self.d / (role + ".md"), text)
-                    if draft or logical == "reviewer":
+                    if draft and self.swarm and self.swarm.running():
+                        messages.extend([r.get("assistant_message") or dict(role="assistant", content=text),
+                                         dict(role="user", content="Wait for active researchers and check their results before submitting.")])
+                        continue
+                    write(self.d / ((key if researcher else role) + ".md"), text)
+                    if draft or researcher or logical == "reviewer":
                         messages.append(r.get("assistant_message") or
                                         {"role": "assistant", "content": text})
                     return text
@@ -266,7 +301,9 @@ class Run:
                 for j, call in enumerate(r["tool_calls"]):
                     name = f"{key}-{j}"
                     tool_started = time.monotonic()
-                    if formal:
+                    if (draft or researcher) and self.swarm and call.get("name") in ("board", "team"):
+                        result, failed = self.swarm.dispatch(researcher or "leader", call)
+                    elif formal:
                         result, failed = self.lean_tool(call)
                     else:
                         result = self.tool(name, call)
@@ -285,6 +322,9 @@ class Run:
         finally:
             if monitor:
                 monitor.close()
+            if draft and self.swarm and self.solver_session == "fresh":
+                self.swarm.close()
+                self.swarm = None
 
     def lean_tool(self, call):
         name = call.get("name") if isinstance(call, dict) else None
@@ -875,6 +915,8 @@ class Run:
         }
         if formalizer is not None:
             models["formalizer"] = client_model(formalizer)
+        if self.solver_mode == "swarm":
+            models["researcher"] = client_model(self.researcher or self.solver)
         self.stats.set_context(
             item_id=item.get("id") if isinstance(item, dict) else None,
             mode=mode,
@@ -892,6 +934,9 @@ class Run:
             else:
                 result = self._solve_short(task, reference)
         except BaseException as exc:
+            if self.swarm:
+                self.swarm.close()
+                self.swarm = None
             self.stats.finish("failed", verdict="INTERRUPTED",
                               error=type(exc).__name__)
             raise
@@ -899,6 +944,9 @@ class Run:
             self.stats.finish("completed", verdict=result.get("verdict"), result=result)
             return result
         finally:
+            if self.swarm:
+                self.swarm.close()
+                self.swarm = None
             (self.jobs / "done").touch()
             if self.worker is not None:
                 self.worker.wait(timeout=315)
@@ -941,11 +989,17 @@ def main(argv=None):
         task = "\n\n".join((NATURAL, question, PROOF_REQUIREMENTS, BLUEPRINT_INSTRUCTIONS))
     formalizer = client("formalizer", args.formalizer or args.model)
     solver = client("solver", args.model)
+    researcher = None
+    if args.solver_mode == "swarm":
+        if args.researcher or os.getenv("MB_RESEARCHER_BASE_URL") or os.getenv("MB_RESEARCHER_API_KEY"):
+            researcher = client("researcher", args.researcher or args.model)
+        else:
+            researcher = solver
     coach = client("coach", args.coach or args.model)
     referee = client("reviewer", args.reviewer or args.model)
     checker = client("checker", args.checker or args.model)
     if args.effort:
-        for api in (solver, coach, referee, checker, formalizer):
+        for api in (solver, coach, referee, checker, formalizer, researcher):
             if api is not None:
                 if api.protocol != "chat-completions":
                     parser.error("--effort requires Chat Completions for all roles")
@@ -959,6 +1013,9 @@ def main(argv=None):
     mode = "no-reference" if args.no_reference else "with-reference"
     write(d / "case.json", json.dumps(dict(item=args.item, mode=mode, requested_effort=args.effort,
                                            solver=client_model(solver),
+                                           solver_mode=args.solver_mode,
+                                           researchers=args.researchers if researcher else 0,
+                                           researcher=client_model(researcher) if researcher else None,
                                            formalizer=client_model(formalizer),
                                            coach=client_model(coach),
                                            reviewer=client_model(referee), checker=client_model(checker),
@@ -966,6 +1023,7 @@ def main(argv=None):
                                            reviewer_session=args.reviewer_session,
                                            pause_after_final=args.pause_after_final)))
     run = Run(d, question, solver, coach, referee, checker=checker)
+    run.solver_mode, run.researchers, run.researcher = args.solver_mode, args.researchers, researcher
     run.solver_session, run.reviewer_session = args.solver_session, args.reviewer_session
     run.pause_after_final = args.pause_after_final
     try:

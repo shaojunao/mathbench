@@ -54,7 +54,7 @@ flowchart TB
 
 ```mermaid
 flowchart TD
-  Load["Load item and role settings"] --> S["Solver writes a complete natural-language proof"]
+  Load["Load item and role settings"] --> S["Solver drafts a proof with optional parallel research"]
   S -->|formal problem| B["Validate blueprint and dependencies"]
   B -->|invalid| S
   B -->|valid| R["Reviewer checks the current proof and prior gaps"]
@@ -76,6 +76,16 @@ flowchart TD
 **Short answers.** [short_target.py](scripts/proof/short_target.py) checks the statement fingerprint and target digest. It converts supported exact expressions into a fixed `MBAnswer` and adds necessary domain obligations. The proof must establish `MBTarget MBAnswer` and any guards. Missing targets yield `LEAN_TARGET_PENDING`. Unsupported expressions yield `LEAN_ANSWER_UNSUPPORTED`. A standalone format check cannot award a proof pass.
 
 **Formal problems.** [blueprint.py](scripts/proof/blueprint.py) validates the proof plan and prepares local Mathlib search candidates. The formalizer uses the supplied definitions and theorem. Missing lemmas lead to further local search. [grade.py](mathbench/grade.py) and [leanenv.py](mathbench/leanenv.py) check the submission against the fixed declaration, compilation diagnostics, placeholders, axiom dependencies and any required commitment.
+
+### Solver team
+
+The proof controller defaults to `single`. In `swarm` mode the solver leads the team and decides which subproblems to delegate. The controller runs the following steps locally using the existing model clients. No cloud execution service is required.
+
+1. The leader calls `team` to spawn named researchers, list them, wait for a result, send a follow-up to an idle researcher or close an idle or failed one. An open session occupies a slot even when idle. Names are unique within the team.
+2. Each researcher starts with the original question and its assignment. It has a private conversation and the existing computation tools. Researchers can post notes on the shared SQLite board and claim open tasks. Only the owner can mark a task done or blocked. Notes never trigger a model call.
+3. Only the leader submits a draft. The controller defers submission while researchers are running. The leader must check their findings. The reviewer, formalizer and final checker have no team tools or access to research sessions.
+
+The [coordinator](scripts/proof/swarm.py) keeps the team and board across revisions with `--solver-session continue`. A fresh session creates a separate board per draft. The database is named after the first draft in the session. Logs, responses and board contents stay in the run directory. Treat them as private. The controller reserves each solver or researcher turn under one lock and records researcher usage separately. The existing local computation worker processes jobs serially. Parallelism applies to model calls.
 
 **Sessions.** `--solver-session` and `--reviewer-session` independently accept `continue` (default) or `fresh`. Each role has a separate history within one item. A fresh solver receives the task, previous submission and feedback. [review_checklist.py](scripts/proof/review_checklist.py) carries open objections into review even with fresh sessions. The final checker sees the original problem and submission, including the bound target where applicable, without earlier verdicts, reference or role histories.
 
