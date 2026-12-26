@@ -64,6 +64,27 @@ def bind(item, row, answer):
             op = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/"}.get(type(n.op))
             if op:
                 return f"({a} {op} {b})"
+        if (ty in ("ℚ", "ℝ", "ℂ") and isinstance(n, ast.Call)
+                and isinstance(n.func, ast.Name) and n.func.id == "Rational"
+                and len(n.args) == 2 and not n.keywords):
+            def integer_literal(node):
+                if isinstance(node, ast.Constant) and type(node.value) is int:
+                    return node.value
+                if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+                    return -integer_literal(node.operand)
+                raise ValueError("Rational expects integer literals")
+
+            numerator = integer_literal(n.args[0])
+            denominator = integer_literal(n.args[1])
+            guards.append(f"({denominator} : {ty}) ≠ 0")
+            return f"(({numerator} : {ty}) / ({denominator} : {ty}))"
+        if (ty in ("ℝ", "ℂ") and isinstance(n, ast.Call)
+                and isinstance(n.func, ast.Name) and n.func.id == "gamma"
+                and len(n.args) == 1 and not n.keywords):
+            name = "Real.Gamma" if ty == "ℝ" else "Complex.Gamma"
+            arg = term(n.args[0])
+            guards.append(f"(∀ n : ℕ, ({arg}) ≠ -(n : {ty}))")
+            return f"({name} {arg})"
         if (ty == "ℝ" and isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
                 and len(n.args) == 1 and not n.keywords):
             fn = n.func.id
